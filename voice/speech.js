@@ -1,5 +1,5 @@
-// Public browser API: plan -> render -> play / stop. The single final buffer is
-// used by both playback and WAV export, after the pinned SonicSafe chain.
+// Public browser API: plan -> render -> play / stop. WAV export and the hash use the processed buffer
+// (pinned SonicSafe chain, offline). Live playback uses the raw buffer through SonicSafe.dest(ctx, .3), once.
 import {BrowserRenderer} from './browser-client.js';
 export const VERSION='brot-speech-0.1.0';
 export const DEFAULTS={voice:'warm',quality:'original',rate:1,pitch:-1,character:.55,seed:7,pronunciation:'lot',mode:'brot'};
@@ -37,10 +37,17 @@ export function wav(buffer){
 export function save(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),20000);}
 export function recipeLink(recipe){return location.origin+location.pathname+'#'+encodeURIComponent(JSON.stringify(recipe));}
 export function restoredRecipe(){if(!location.hash)return null;try{const r=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(r.version!==VERSION||typeof r.text!=='string')throw 0;return r;}catch{return null;}}
+// Live playback buffer (sonic ruling 11-01): the RAW voice, finite-checked, with the same 0.25 s silent tail as the export.
+// It is played through SonicSafe.dest(ctx, .3) once, live; the processed buffer stays for WAV export and hashes.
+export function rawBuffer(samples,sampleRate){
+ const b=new AudioBuffer({numberOfChannels:1,length:samples.length+Math.ceil(.25*sampleRate),sampleRate});
+ for(const x of samples)if(!Number.isFinite(x))throw Error('Output validation failed.');
+ b.copyToChannel(samples,0);return b;
+}
 export class BrotSpeech extends EventTarget{
  constructor(){super();this.epoch=0;this.source=null;this.controller=null;this.current=null;this.activeNodes=0;this.backend=backend;this.renderer=new BrowserRenderer(message=>this.emit('state',message));}
  emit(type,detail){this.dispatchEvent(new CustomEvent(type,{detail}));}
- async unlock(){this.ctx??=new AudioContext({sampleRate:44100});await this.ctx.resume();}
+ async unlock(){this.ctx??=new AudioContext({sampleRate:44100});await this.ctx.resume();SonicSafe.dest(this.ctx,.3);}  // build the live chain early so its fade-in is done before the first word
  async plan(text,settings={}){if(this.backend==='python')return request('/plan',text,{...DEFAULTS,...settings});return (await this.renderer.request('plan',text,{...DEFAULTS,...settings})).meta;}
  async render(text,settings={}){
   this.stop();const epoch=this.epoch,controller=new AbortController();this.controller=controller;this.emit('state','Preparing the words…');
@@ -53,24 +60,24 @@ export class BrotSpeech extends EventTarget{
    }
    if(epoch!==this.epoch)throw new DOMException('Cancelled','AbortError');
    this.emit('plan',meta);this.emit('state','Shaping the voice…');const t=performance.now();
-   const buffer=await processFinal(samples,meta.sampleRate);
+   const raw=rawBuffer(samples,meta.sampleRate),buffer=await processFinal(samples,meta.sampleRate);
    if(epoch!==this.epoch)throw new DOMException('Cancelled','AbortError');
    if(levels(buffer).peak===0)throw Error('The browser produced silent audio. Please reload the page and try again.');
    const bytes=await wav(buffer).arrayBuffer();const hash=await crypto.subtle.digest('SHA-256',bytes);
    if(epoch!==this.epoch)throw new DOMException('Cancelled','AbortError');
    meta.finalSha256=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');
-   meta.output={...levels(buffer),sampleRate:buffer.sampleRate,chain:'SonicSafe 180 Hz–3200 Hz, limiter, hard clip, master 0.3',processingMs:performance.now()-t};
-   this.current={buffer,meta};this.emit('ready',this.current);this.emit('state','Ready to speak.');return this.current;
+   meta.output={...levels(buffer),sampleRate:buffer.sampleRate,chain:'SonicSafe 180 Hz–3200 Hz, limiter, hard clip, master 0.3',live:'raw buffer → SonicSafe.dest(ctx, .3), once',processingMs:performance.now()-t};
+   this.current={buffer,raw,meta};this.emit('ready',this.current);this.emit('state','Ready to speak.');return this.current;
   }finally{if(this.controller===controller)this.controller=null;}
  }
  async play(result=this.current){
   if(!result)throw Error('Prepare a voice first.');
   this.stop();const epoch=this.epoch;await this.unlock();if(epoch!==this.epoch)return;
   const source=this.ctx.createBufferSource(),gain=this.ctx.createGain();
-  source.buffer=result.buffer;gain.gain.value=1;source.connect(gain);gain.connect(this.ctx.destination);
+  source.buffer=result.raw??result.buffer;gain.gain.value=1;source.connect(gain);gain.connect(SonicSafe.dest(this.ctx,.3));  // never ctx.destination
   this.source={source,gain};this.activeNodes+=2;this.startedAt=this.ctx.currentTime;
   source.onended=()=>{source.disconnect();gain.disconnect();this.activeNodes-=2;if(this.source?.source===source){this.source=null;this.emit('state','Ready to replay.');this.emit('ended');}};
-  source.start();source.stop(this.ctx.currentTime+result.buffer.duration+.01);this.emit('playing',result);this.emit('state','Speaking…');
+  source.start();source.stop(this.ctx.currentTime+source.buffer.duration+.01);this.emit('playing',result);this.emit('state','Speaking…');
  }
  stop(){
   this.epoch++;this.controller?.abort();this.controller=null;
