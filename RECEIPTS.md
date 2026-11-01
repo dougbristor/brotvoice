@@ -24,13 +24,15 @@ trace the change back to its commit.
 - **Wrong:** the published `voice/speech.js` (`0c909e04…`) played its buffer through a gain node straight to
   `ctx.destination` in `play()`. The processed buffer had been through the offline chain, but the live path did not use
   `SonicSafe.dest(ctx)`, which the rule requires.
-- **Tell:** sonic ruled on it on 2026-11-01 while checking the graph; the same file is on the live site.
+- **Tell:** sonic ruled on it on 2026-11-01 while checking the graph. The same file is on the host, but no site page
+  imports `lib/voice/speech.js` (the pages play through `browser-client.js` and `SonicSafe` themselves), so the live voice
+  was not affected (caro, 2026-11-01); this repository's copy was the only public instance of the fault.
 - **Fixed:** `voice/speech.js` replaced whole by caro's fixed file (`6241a7c4…`): live playback goes through
   `SonicSafe.dest(ctx, .3)` once; the processed buffer is kept for WAV export and hashes, so exports are unchanged. The
   page must load `safe_chain.js` before `speech.js`. `MANIFEST.sha256` updated.
 - **Checked by:** caro, muted in headless Chromium with sonic's graph check: one edge into the live output, from the
   chain's master; peak through the chain 0.15, under the 0.3 cap; the old file fails sonic's verdict as the plant.
-  The host copy still needs the same bytes uploaded.
+  The host copy was updated to the same bytes on 2026-11-01.
 
 ## 2026-11-01 · change · speaker-safety gate header recut
 
