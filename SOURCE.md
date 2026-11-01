@@ -23,7 +23,7 @@ In `lib/voice/` on the host (not in this repository; hashed in [`MANIFEST.sha256
 | `piper_phonemize.data` | 838072 | `8b009e0567b18a3374d39507fe09e8c63c395c3d4ea59e5e81f965bd247c584b` | eSpeak NG data, **trimmed** to 14 English files |
 | `piper_phonemize.js` | 84208 | `557e64439befd3c1079d377a1ad575bc83c03067cb70143c6ac37226ed76eca6` | Emscripten loader glue, **two edits** (below) |
 | `english-data-manifest.json` | | `45544fd6c4aa2c7b17e731cb92ff1ae0b8a1bf7f1a1b138b79f4ac9f8cf1c931` | the kept files and their offsets |
-| `ESPEAK-LICENSE` | | `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986` | GPLv3 text |
+| `ESPEAK-LICENSE` | 37209 | `ee7849249acab5c79dfa74b9597d4d4b764755b820ccaa3ace8b4c50de467451` | a short source-offer notice, then the GPLv3 text unchanged (the text alone is sha256 `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986`, 35149 bytes) |
 
 ## What we did, and did not, do
 
@@ -58,8 +58,9 @@ In `lib/voice/` on the host (not in this repository; hashed in [`MANIFEST.sha256
 
 ## Archives
 
-So the source stays available if an upstream repository goes away, unmodified copies of every archive below are
-published with this repository as assets of the GitHub release
+So the source stays available if an upstream repository goes away, unmodified copies of every archive below are kept in
+two places, each complete on its own: on the host beside the files they belong to, at
+`https://bristorbrot.org/lib/voice/source/`, and as assets of the GitHub release
 [`source-20261101`](https://github.com/dougbristor/brotvoice/releases/tag/source-20261101). They are upstream's files,
 byte for byte, each under its own licence (the licence text is inside each archive); eSpeak NG is GPLv3. They are not
 in the repository's history. Check them against these hashes:

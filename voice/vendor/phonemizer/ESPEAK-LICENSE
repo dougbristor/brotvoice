@@ -1,3 +1,30 @@
+NOTICE: the eSpeak NG phonemizer served with this file, and where its source is
+================================================================================
+
+The files piper_phonemize.wasm, piper_phonemize.data and piper_phonemize.js, next to this one, contain eSpeak NG,
+which is free software under the GNU General Public License version 3 (the full text follows the line below).
+
+What these files are. They are upstream's published build of the Piper phonemizer (npm package
+@diffusionstudio/piper-wasm 1.0.0), re-mediated for this site. They add nothing new: the .wasm is upstream's own
+binary, unchanged; the .data is upstream's data trimmed to 14 English files; the .js is upstream's loader with the
+file table rewritten to match and one line added (export default createPiperPhonemize;).
+
+Where the source is. The Corresponding Source for them is offered, at no charge, in two places, each complete on its own:
+  - on this site, beside these files:  https://bristorbrot.org/lib/voice/source/
+  - on GitHub, as release source-20261101:  https://github.com/dougbristor/brotvoice/releases/tag/source-20261101
+It holds the unmodified upstream source archives (eSpeak NG, piper-phonemize, piper-wasm and the npm package) and a
+file of their SHA-256 hashes (SHA256SUMS). The script that makes the trim is source/trim_phonemizer.py in
+https://github.com/dougbristor/brotvoice, and SOURCE.md there says, for each pin, whether it was verified, inferred
+or not checked, and gives the hashes of the files served. The source is offered for as long as these files are.
+
+Hashes of the files served:
+  piper_phonemize.wasm  b777cd107a91d2bcc6a1ea46f2c26a662a7407394fe84589198aeaa83dd7a9d6
+  piper_phonemize.data  8b009e0567b18a3374d39507fe09e8c63c395c3d4ea59e5e81f965bd247c584b
+  piper_phonemize.js    557e64439befd3c1079d377a1ad575bc83c03067cb70143c6ac37226ed76eca6
+
+The licence text below is unchanged, byte for byte, from the text this file carried before this notice was added.
+================================================================================
+
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 

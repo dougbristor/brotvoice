@@ -7,6 +7,17 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-11-01 · change · source offer inside ESPEAK-LICENSE (held until the host has the source folder)
+
+- **What:** `voice/vendor/phonemizer/ESPEAK-LICENSE` now starts with a short notice (what the served files are, that the
+  project adds nothing new to them, where the source is: the host folder `lib/voice/source/` and the GitHub release, and the
+  served hashes), then the GPLv3 text. `MANIFEST.sha256` and `SOURCE.md` carry the new hash.
+- **Asked:** Doug Bristor, 2026-11-01: the licence file travels with the files on the host, so it carries the information
+  in the file itself; a separate notice could be lost from the pair. Agreed with caro.
+- **Checked by:** the GPLv3 text after the notice is byte-identical to the previous file (sha256 `3972dc97…`, 35149 bytes,
+  re-hashed on the cut). Not yet true on the host: the source folder must be uploaded in the same step as this file, because
+  the notice names it.
+
 ## 2026-11-01 · correction · `voice/speech.js` played around the safety gate
 
 - **Claimed before:** `voice/safe_chain.js` is the one chain every sound passes through (README and its header).
