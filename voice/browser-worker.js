@@ -3,7 +3,7 @@ import * as ort from './vendor/ort/ort.wasm.min.mjs';
 import createPhonemizer from './vendor/phonemizer/piper_phonemize.js';
 import createWorld from './vendor/world/world.mjs';
 const VERSION='brot-speech-0.1.0', DEFAULTS={voice:'warm',quality:'original',rate:1,pitch:-1,character:.55,seed:7,pronunciation:'lot',mode:'brot'};
-const VOICES={warm:'en_GB-northern_english_male-medium',bright:'en_GB-alba-medium'};
+const VOICES={};  // No voice ships with Brotvoice (the two earlier voices were removed 2026-11-27, see RECEIPTS.md).
 let requestId=0,phonemizer,world,voice,feature,printed=[];
 const state=message=>postMessage({id:requestId,state:message});
 const asset=name=>new URL(name,import.meta.url).href;
@@ -25,6 +25,7 @@ function recipe(text,settings){
  const r={...DEFAULTS};for(const key of Object.keys(r))if(key in (settings||{}))r[key]=settings[key];
  for(const [key,lo,hi]of [['rate',.7,1.35],['pitch',-5,5],['character',0,1]]){r[key]=Number(r[key]);if(!Number.isFinite(r[key])||r[key]<lo||r[key]>hi)throw Error(`${key} must be between ${lo} and ${hi}.`);}
  r.seed=Number(r.seed);if(!Number.isInteger(r.seed)||r.seed<0||r.seed>100000)throw Error('Seed must be from 0 to 100000.');
+ if(!Object.keys(VOICES).length)throw Error('No voice ships with Brotvoice.');
  if(!VOICES[r.voice]||!['original','fp16','int8'].includes(r.quality)||!['lot','boat'].includes(r.pronunciation)||!['brot','ablated','plain'].includes(r.mode))throw Error('Unknown voice or synthesis mode.');
  if(r.voice!=='warm')r.quality='original';
  return {version:VERSION,text,...r};

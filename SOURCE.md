@@ -59,7 +59,8 @@ In `lib/voice/` on the host (not in this repository; hashed in [`MANIFEST.sha256
 ## Archives
 
 So the source stays available if an upstream repository goes away, unmodified copies of every archive below are kept in
-two places, each complete on its own: on the host beside the files they belong to, at
+two places (the trim script and this file are in this repository, not in the host folder): on the host beside the files
+they belong to, at
 `https://bristorbrot.org/lib/voice/source/`, and as assets of the GitHub release
 [`source-20261101`](https://github.com/dougbristor/brotvoice/releases/tag/source-20261101). They are upstream's files,
 byte for byte, each under its own licence (the licence text is inside each archive); eSpeak NG is GPLv3. They are not
@@ -76,4 +77,4 @@ in the repository's history. Check them against these hashes:
 
 ## Scope
 
-This covers the phonemizer. The voice model is not GPL and is not covered here; see [LICENSES.md](LICENSES.md).
+This covers the phonemizer only. No voice model is part of this repository.

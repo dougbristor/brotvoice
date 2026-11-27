@@ -14,7 +14,7 @@
   function chain(ctx, vol, opts) {
     const hp1 = ctx.createBiquadFilter(), hp2 = ctx.createBiquadFilter(), lp1 = ctx.createBiquadFilter(), lp2 = ctx.createBiquadFilter();
     hp1.type = hp2.type = 'highpass'; hp1.frequency.value = hp2.frequency.value = HP_HZ; hp1.Q.value = lp1.Q.value = 0.5412; hp2.Q.value = lp2.Q.value = 1.3066;      // 4th-order Butterworth each
-    lp1.type = lp2.type = 'lowpass'; lp1.frequency.value = lp2.frequency.value = LP_HZ;      // 4th-order low-pass too: SAFE-A found 2nd order left 1.8% of the worst case above 4.5 kHz
+    lp1.type = lp2.type = 'lowpass'; lp1.frequency.value = lp2.frequency.value = LP_HZ;      // 4th-order low-pass too: a 2nd-order low-pass left 1.8% of the worst-case energy above 4.5 kHz in testing
     const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -24; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;
     const clip = ctx.createWaveShaper(); clip.curve = clipCurve;                           // a compressor lets the first ms through; the clip does not
     const m = ctx.createGain(); m.gain.value = 0.0001;

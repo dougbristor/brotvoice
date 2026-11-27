@@ -7,6 +7,22 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-11-27 · change · both voices removed; the engine ships no voice
+
+- **What:** the two voices the engine named are gone: `northern_english_male` medium and an older Piper `alba` medium.
+  Both were fine-tuned from Piper's en_US `lessac` voice, whose training data (Blizzard 2013) is licensed for
+  non-commercial research only. For `alba` that comes from the model card kept with the build this repository was cut
+  from. Three files are removed (model card, voice config, compact-model manifest), and four lines leave
+  `MANIFEST.sha256` (those three and a model file that was never in git): 17 lines remain. The worker names no voice and
+  refuses with "No voice ships with Brotvoice." README, `LICENSES.md`, `voice/ATTRIBUTION.md` and `SOURCE.md` follow.
+  `voice/safe_chain.js` is re-synced; one code comment changed. `SOURCE.md` no longer calls the host's copy of the
+  source complete on its own.
+- **Asked:** Doug Bristor, 2026-11-27.
+- **Checked by:** the worker's own settings check, run in Node, refuses both old voice names; the previous worker
+  accepts them. The in-repository files listed in `MANIFEST.sha256` verify against it. No sound was played.
+- **Not changed:** earlier commits, and the `source-20261101` tag, still hold the three removed files. No voice model
+  weights were committed to this repository. The web host was not touched or checked. No new voice is added.
+
 ## 2026-11-01 · change · source offer inside ESPEAK-LICENSE (held until the host has the source folder)
 
 - **What:** `voice/vendor/phonemizer/ESPEAK-LICENSE` now starts with a short notice (what the served files are, that the
@@ -27,7 +43,7 @@ trace the change back to its commit.
 - **Tell:** sonic ruled on it on 2026-11-01 while checking the graph. The same file is on the host, but no site page
   imports `lib/voice/speech.js` (the pages play through `browser-client.js` and `SonicSafe` themselves), so the live voice
   was not affected (caro, 2026-11-01); this repository's copy was the only public instance of the fault.
-- **Fixed:** `voice/speech.js` replaced whole by caro's fixed file (`6241a7c4…`): live playback goes through
+- **Fixed:** `voice/speech.js` replaced whole by the fixed file (`6241a7c4…`): live playback goes through
   `SonicSafe.dest(ctx, .3)` once; the processed buffer is kept for WAV export and hashes, so exports are unchanged. The
   page must load `safe_chain.js` before `speech.js`. `MANIFEST.sha256` updated.
 - **Checked by:** caro, muted in headless Chromium with sonic's graph check: one edge into the live output, from the
