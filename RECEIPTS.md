@@ -7,6 +7,12 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-19 · correction · the licence note that stopped GitHub recognising GPL-3.0
+
+- **Claimed:** `LICENSE` could carry a note about other parts under the copyright line.
+- **Wrong:** with the note, GitHub no longer read the file as GPL-3.0. The note is removed; `LICENSES.md` already says it.
+- **Tell:** reading the repository's licence field back after the push.
+
 ## 2026-12-19 · change · attribution: name and address restored
 
 - **What:** `LICENSE` carries Doug Bristor's name and public address; added `CITATION.cff` and `.mailmap`.
