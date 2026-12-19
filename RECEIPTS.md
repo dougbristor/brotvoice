@@ -7,6 +7,11 @@ trace the change back to its commit.
   the commit.
 - **correction**: what was claimed before, what was wrong with it, and what made someone look.
 
+## 2026-12-19 · change · attribution: name and address restored
+
+- **What:** `LICENSE` carries Doug Bristor's name and public address; added `CITATION.cff` and `.mailmap`.
+- **Asked:** Doug Bristor, 2026-12-19. Minded by the git seat.
+
 ## 2026-11-27 · change · both voices removed; the engine ships no voice
 
 - **What:** the two voices the engine named are gone: `northern_english_male` medium and an older Piper `alba` medium.
